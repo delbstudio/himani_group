@@ -118,12 +118,12 @@ export function CtaBand({ cta }: { cta: { eyebrow?: string; title?: string; text
 
 type V = { id: string; slug: string; title: string; summary: string; image: string; imageAlt: string; imagePosition: string; icon?: string };
 
-/** The approved alternating business rows: photo with number, eyebrow, title, gold hairline and summary. */
-export function VerticalRows({ items, eyebrow, linkLabel }: { items: V[]; eyebrow?: string; linkLabel?: string }) {
+/** The approved alternating business rows: photo with number, eyebrow, title, gold hairline and summary. Shown only: there is no separate page per business. */
+export function VerticalRows({ items, eyebrow }: { items: V[]; eyebrow?: string }) {
   return (
     <div className="verticals">
       {items.map((v, i) => (
-        <Link href={`/businesses/${v.slug}`} className="vertical reveal" key={v.slug} data-edit={`vertical:${v.id}`} aria-label={v.title}>
+        <article className="vertical reveal" key={v.slug} data-edit={`vertical:${v.id}`}>
           <div className="v-image">
             {v.image ? <img {...pic(v.image, SIZES.rows)} alt={v.imageAlt} loading={i < 2 ? "eager" : "lazy"} style={{ objectPosition: v.imagePosition }} /> : null}
             <span className="v-index">{String(i + 1).padStart(2, "0")}</span>
@@ -133,13 +133,8 @@ export function VerticalRows({ items, eyebrow, linkLabel }: { items: V[]; eyebro
             <h3 className="h3">{v.title}</h3>
             <div className="hairline" />
             <p>{v.summary}</p>
-            {linkLabel ? (
-              <span className="v-more">
-                {linkLabel} <Arrow />
-              </span>
-            ) : null}
           </div>
-        </Link>
+        </article>
       ))}
     </div>
   );

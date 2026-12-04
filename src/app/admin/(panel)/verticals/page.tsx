@@ -49,7 +49,7 @@ export default async function Verticals() {
                     <div className="t">
                       {String(i + 1).padStart(2, "0")} · {v.title}
                     </div>
-                    <div className="s">/businesses/{v.slug}</div>
+                    <div className="s">{v.summary}</div>
                   </div>
                 </div>
               </td>
@@ -62,7 +62,7 @@ export default async function Verticals() {
               </td>
               <td>
                 <div className="acts">
-                  <a className="a-btn ghost" href={`/businesses/${v.slug}`} target="_blank" rel="noreferrer">
+                  <a className="a-btn ghost" href="/businesses" target="_blank" rel="noreferrer">
                     View
                   </a>
                   <Link className="a-btn" href={`/admin/verticals/${v.id}`}>

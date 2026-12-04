@@ -39,8 +39,8 @@ export default async function EditVertical({ params }: { params: Promise<{ id: s
         sections={verticalSections}
         initial={initial}
         save={saveVertical.bind(null, isNew ? null : id)}
-        previewHref={!isNew ? `/businesses/${v!.slug}` : undefined}
-        previewSrc={!isNew ? `/api/preview?path=${encodeURIComponent(`/businesses/${v!.slug}`)}` : undefined}
+        previewHref={!isNew ? "/businesses" : undefined}
+        previewSrc={!isNew ? `/api/preview?path=${encodeURIComponent("/businesses")}` : undefined}
         redirectTo={isNew ? "/admin/verticals/{id}" : undefined}
         submitLabel={isNew ? "Create service" : "Save & publish"}
       />

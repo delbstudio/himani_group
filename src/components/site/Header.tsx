@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
+import BrandName from "@/components/site/BrandName";
 
 type NavLink = { label: string; href: string; icon?: string; newTab?: boolean; index: number };
 type Props = {
@@ -41,7 +42,7 @@ export default function Header({ brand, links, cta, contactLine, homeLabel = "Ho
         <div className="wrap bar">
           <Link href="/" className="brand" aria-label={brand.name} data-edit="settings:brand.logo">
             {brand.logo ? <img src={brand.logo} alt="" width={48} height={48} /> : null}
-            {brand.showName ? <span data-edit="settings:brand.name">{brand.name}</span> : null}
+            {brand.showName ? <span data-edit="settings:brand.name"><BrandName name={brand.name} /></span> : null}
           </Link>
           <nav className="nav" aria-label="Main">
             {links.map((l) => (

@@ -75,7 +75,7 @@ export async function siteJsonLd() {
     slogan: s.brand.tagline,
     description: s.seo.description,
     url: base,
-    logo: abs(base, String(s.brand.logo || "").endsWith(".svg") ? "/brand/logo-512.png" : s.brand.logo), // Google needs a raster logo
+    logo: abs(base, String(s.brand.logo || "").endsWith(".svg") ? "/brand/logo-1024.png" : s.brand.logo), // Google needs a raster logo
     image: abs(base, s.seo.ogImage),
     telephone: c.phone,
     email: c.email,
@@ -130,7 +130,7 @@ export async function serviceLd(v: { title: string; summary: string; slug: strin
     name: v.title,
     serviceType: v.title,
     description: v.summary,
-    url: `${base}/businesses/${v.slug}`,
+    url: `${base}/businesses`,
     image: abs(base, v.image),
     provider: { "@id": `${base}/#business` },
     areaServed: String(s.business?.areaServed || "")

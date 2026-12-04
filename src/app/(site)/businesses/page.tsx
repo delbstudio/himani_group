@@ -16,7 +16,7 @@ export default async function Businesses() {
     note: (
       <section className="businesses">
         <div className="wrap">
-          <VerticalRows items={verticals} eyebrow={c.detail.eyebrow} linkLabel={c.detail.cardLinkLabel} />
+          <VerticalRows items={verticals} eyebrow={c.detail.eyebrow} />
           {c.note.text ? (
             <p className="photo-note" {...E("note.text")}>
               {c.note.text}

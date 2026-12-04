@@ -5,6 +5,7 @@ import NavProgress from "@/components/site/NavProgress";
 import { Suspense } from "react";
 import Icon from "@/components/Icon";
 import Header from "@/components/site/Header";
+import BrandName from "@/components/site/BrandName";
 import { getContent, getSettings, getVerticals } from "@/lib/content";
 import { ldJson, siteJsonLd } from "@/lib/seo";
 import { themeCss } from "@/lib/theme-css";
@@ -81,7 +82,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               <div className="f-brand">
                 <Link href="/" className="brand" data-edit="settings:brand.logo">
                   {s.brand.logo ? <img src={s.brand.logo} alt="" width={64} height={64} /> : null}
-                  <span data-edit="settings:brand.name">{s.brand.name}</span>
+                  <span data-edit="settings:brand.name"><BrandName name={s.brand.name} /></span>
                 </Link>
                 {s.footer.statement ? (
                   <p className="f-statement" data-edit="settings:footer.statement">
@@ -109,7 +110,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
                 <nav className="f-col f-biz" aria-label={s.footer.businessesTitle || "Businesses"}>
                   <h2 data-edit="settings:footer.businessesTitle">{s.footer.businessesTitle}</h2>
                   {verticals.map((v) => (
-                    <Link key={v.slug} href={`/businesses/${v.slug}`}>
+                    <Link key={v.slug} href="/businesses">
                       {v.title}
                     </Link>
                   ))}
@@ -169,7 +170,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           <div className="footer-inner">
             <Link href="/" className="brand" data-edit="settings:brand.logo">
               {s.brand.logo ? <img src={s.brand.logo} alt="" width={50} height={50} /> : null}
-              <span data-edit="settings:brand.name">{s.brand.name}</span>
+              <span data-edit="settings:brand.name"><BrandName name={s.brand.name} /></span>
             </Link>
             <span data-edit="settings:brand.tagline">{s.brand.tagline}</span>
             <span data-edit="settings:footer.copyright">{(s.footer.copyright || "").replace("{year}", String(new Date().getFullYear()))}</span>

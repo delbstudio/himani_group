@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import { ldJson, pageMeta } from "@/lib/seo";
 import Icon from "@/components/Icon";
 import { CtaBand, E, Heading, VerticalRows, pic, SIZES } from "@/components/site/Blocks";
-import Astrolabe from "@/components/site/Astrolabe";
+import GoldenGlobe from "@/components/site/GoldenGlobe";
 import BusinessCarousel from "@/components/site/BusinessCarousel";
 import Sections from "@/components/site/Sections";
-import { getContent, getLocations, getSettings, getVerticals, paragraphs } from "@/lib/content";
+import { getContent, getLocations, getVerticals, paragraphs } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const c = await getContent("home");
@@ -16,9 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default async function Home() {
-  const [c, verticals, locations, biz, s, pres] = await Promise.all([getContent("home"), getVerticals(), getLocations(), getContent("businesses"), getSettings(), getContent("presence")]);
+  const [c, verticals, locations, biz] = await Promise.all([getContent("home"), getVerticals(), getLocations(), getContent("businesses")]);
   const { hero, intro, presence, vision, strengths } = c;
-  const countries = new Set(locations.map((l) => l.country)).size;
   const ticker: string[] = (c.ticker?.items || []).map((i: any) => i?.text).filter(Boolean);
   const tickerItems = ticker.length ? ticker : verticals.map((v) => v.title);
   const faqItems = (c.faq?.items || []).filter((q: any) => q?.question && q?.answer);
@@ -122,7 +121,7 @@ export default async function Home() {
             </div>
             <p {...E("verticals.text")}>{c.verticals.text}</p>
           </div>
-          <VerticalRows items={verticals} eyebrow={biz.detail.eyebrow} linkLabel={biz.detail.cardLinkLabel} />
+          <VerticalRows items={verticals} eyebrow={biz.detail.eyebrow} />
           {biz.note?.text ? (
             <p className="photo-note">
               {biz.note.text}
@@ -211,16 +210,8 @@ export default async function Home() {
             </p>
             <div className="stats">
               <div {...E("presence.statVerticals")}>
-                <b>{pad(verticals.length)}</b>
+                <b>{presence.statVerticalsCount || pad(verticals.length)}</b>
                 <span>{presence.statVerticals}</span>
-              </div>
-              <div {...E("presence.statCountries")}>
-                <b>{pad(countries)}</b>
-                <span>{presence.statCountries}</span>
-              </div>
-              <div {...E("presence.statLocations")}>
-                <b>{pad(locations.length)}</b>
-                <span>{presence.statLocations}</span>
               </div>
             </div>
             {presence.linkLabel ? (
@@ -230,9 +221,9 @@ export default async function Home() {
             ) : null}
           </div>
           <div className="reveal d1">
-            <Astrolabe
-              locations={locations.map(({ id, city, country, kind, lat, lng, description }) => ({ id, city, country, kind, lat, lng, description }))}
-              labels={{ hq: pres.locations?.hqLabel, office: pres.locations?.officeLabel, market: pres.locations?.marketLabel }}
+            <GoldenGlobe
+              places={locations.map(({ id, city, country, kind, lat, lng, description }) => ({ id, city, country, kind, lat, lng, description }))}
+              labels={{ hint: presence.globeHint }}
             />
           </div>
         </div>

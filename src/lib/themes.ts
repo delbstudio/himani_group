@@ -20,7 +20,7 @@ export const PRESETS: Preset[] = [
   {
     key: "himani-original",
     label: "Himani Original",
-    description: "The approved Himani Group design: deep forest green, gold and champagne on warm cream, with classic Georgia headings.",
+    description: "The approved Himani Group International design: deep forest green, gold and champagne on warm cream, with classic Georgia headings.",
     font: "original",
     colors: { dark: "#071b14", deep: "#0b261b", card: "#143527", accent: "#c6a268", onAccent: "#0a2117", accentText: "#84632a", accentOnDark: "#e9d6b1", light: "#efe8d8", paper: "#f5f1e7", text: "#253027" },
   },

@@ -47,7 +47,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
   return [
     ...fixed,
-    ...verticals.map((v) => ({ url: `${base}/businesses/${v.slug}`, lastModified: v.updatedAt, changeFrequency: "monthly" as const, priority: 0.8, images: v.image ? [abs(v.image)] : undefined })),
     ...custom.map((p) => ({ url: `${base}/${p.slug}`, lastModified: p.updatedAt, changeFrequency: "monthly" as const, priority: 0.6, images: p.heroImage ? [abs(p.heroImage)] : undefined })),
   ];
 }

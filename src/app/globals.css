@@ -66,7 +66,9 @@ h1, h2, h3, .display, .h1, .h2, .h3 { font-family: var(--f-head); font-weight: v
 h1 em, h2 em, .h1 em, .h2 em { font-style: normal; color: var(--accent-text); }
 :is(.hero-copy, .ph-inner, .on-dark, .businesses, .presence-band, .presence-hero, .next-v, .form-success, .notfound, .sec-shell[data-tone="dark"]) :is(h1, h2, .h1, .h2) em { color: var(--accent-on-dark); }
 .accent { color: var(--accent-text); }
-.eyebrow { display: inline-block; color: color-mix(in srgb, var(--accent) 75%, #764610); letter-spacing: 3px; text-transform: uppercase; font-size: 11px; font-weight: bold; font-family: var(--f-body); }
+.eyebrow { display: inline-block; color: color-mix(in srgb, var(--accent) 75%, #764610); letter-spacing: 3px; text-transform: uppercase; font-size: 15px; font-weight: bold; font-family: var(--f-body); }
+/* the small label inside each business row is not a section heading: it keeps its size */
+.v-content .eyebrow { font-size: 11px; }
 .lede { font-size: 18px; line-height: 1.85; color: var(--muted); max-width: 680px; }
 .prose p { margin: 0 0 1.1em; font-size: 16px; line-height: 1.95; color: color-mix(in srgb, var(--text) 60%, #a0b2a7); }
 .on-dark { background: var(--deep); color: var(--on-dark); }
@@ -105,6 +107,9 @@ h1 em, h2 em, .h1 em, .h2 em { font-style: normal; color: var(--accent-text); }
 .site-header.scrolled .bar { min-height: 76px; }
 .brand { display: flex; align-items: center; gap: 15px; color: color-mix(in srgb, var(--accent-on-dark) 75%, #e5c689); font: 23px var(--f-head); letter-spacing: 3px; white-space: nowrap; text-transform: uppercase; }
 .brand img { width: 66px; height: 66px; object-fit: contain; transition: width 0.3s, height 0.3s; }
+/* "HIMANI GROUP" over "INTERNATIONAL", both lines the same width */
+.brand-name.two-line { display: flex; flex-direction: column; line-height: 1.05; }
+.brand-name.two-line small { font-size: 0.5em; letter-spacing: 0.85em; margin-top: 5px; color: var(--accent); }
 .scrolled .brand img { width: 54px; height: 54px; }
 .nav { display: flex; align-items: center; gap: 29px; margin-left: auto; }
 .nav a { display: inline-flex; align-items: center; gap: 7px; color: #f1e8d6; font-size: 11px; letter-spacing: 1.7px; text-transform: uppercase; padding: 10px 0; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
@@ -171,7 +176,7 @@ h1 em, h2 em, .h1 em, .h2 em { font-style: normal; color: var(--accent-text); }
 .businesses { background: var(--deep); color: var(--on-dark); padding: 110px 0; }
 .businesses .eyebrow { color: var(--accent); }
 .businesses .section-head p { color: color-mix(in srgb, #bfcbbf 100%, transparent); }
-.verticals { display: flex; flex-direction: column; gap: 32px; }
+.verticals { display: grid; grid-auto-rows: 1fr; gap: 32px; } /* equal row heights */
 .vertical { display: grid; grid-template-columns: 1.12fr 1fr; min-height: 440px; background: var(--card); overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); color: var(--on-dark); transition: border-color 0.5s, box-shadow 0.5s; }
 .vertical:nth-child(even) { grid-template-columns: 1fr 1.12fr; }
 .vertical:nth-child(even) .v-image { order: 2; }
@@ -181,8 +186,8 @@ h1 em, h2 em, .h1 em, .h2 em { font-style: normal; color: var(--accent-text); }
 .vertical:hover .v-image img { transform: scale(1.05); }
 .v-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 20, 13, 0.18), rgba(5, 20, 13, 0.04)); }
 .v-index { position: absolute; z-index: 1; top: 27px; left: 30px; font: 29px var(--f-head); color: #f0ddad; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); }
-.v-content { padding: 65px clamp(30px, 5vw, 85px); display: flex; flex-direction: column; justify-content: center; }
-.v-content .h3 { font-size: calc(clamp(30px, 3.2vw, 50px) * var(--hscale) * var(--h-size)); line-height: 1.15; margin: 21px 0; color: var(--on-dark); }
+.v-content { padding: 65px clamp(30px, 5vw, 72px); display: flex; flex-direction: column; justify-content: flex-start; } /* same start in every row */
+.v-content .h3 { font-size: calc(clamp(30px, 3.2vw, 44px) * var(--hscale) * var(--h-size)); line-height: 1.15; margin: 21px 0; color: var(--on-dark); min-height: 2.3em; } /* one- and two-line titles take the same space */
 .hairline { height: 1px; width: 78px; background: var(--accent); margin: 10px 0 20px; transition: width 0.7s var(--ease); }
 .vertical:hover .hairline { width: 140px; }
 .v-content p { font-size: 15px; line-height: 1.9; color: color-mix(in srgb, #d5dfd4 100%, transparent); max-width: 440px; margin: 0; }
@@ -286,10 +291,22 @@ h1 em, h2 em, .h1 em, .h2 em { font-style: normal; color: var(--accent-text); }
 .presence-band, .presence-hero { background: radial-gradient(110% 90% at 70% 40%, var(--card) 0%, var(--deep) 62%); color: var(--on-dark); }
 .presence-hero { padding: 70px 0 80px; }
 .presence-head { text-align: center; max-width: 900px; margin: 0 auto; }
-.presence-head .tag { display: inline-block; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; font-size: 11px; font-weight: bold; }
+.presence-head .tag { display: inline-block; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; font-size: 15px; font-weight: bold; }
 .presence-head .h1 { color: var(--on-dark); margin: 18px 0; }
 .presence-head .lede { color: var(--on-dark-soft); margin: 0 auto; }
 .home-presence { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); align-items: center; }
+/* Rotating golden globe beside "Rooted in Dubai" */
+.gglobe { width: 100%; max-width: 560px; aspect-ratio: 1; margin: 0 auto; }
+.gglobe canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.gglobe canvas:active { cursor: grabbing; }
+.gglobe-box { display: grid; justify-items: center; gap: 14px; }
+.gglobe-card { text-align: center; min-height: 64px; }
+.gglobe-card small { display: block; font-size: 10.5px; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+.gglobe-card strong { display: block; font: 26px var(--f-head); color: var(--on-dark); margin: 4px 0 2px; }
+.gglobe-card span { font-size: 13px; color: var(--on-dark-soft); }
+.gglobe-chips { margin-top: 0; }
+.gglobe-hint { margin: 0; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--on-dark-soft); }
+@media (max-width: 640px) { .gglobe { max-width: 340px; } }
 .home-presence .h2 { color: var(--on-dark); }
 /* Astrolabe dial ("Where we work"): brass-style rings in the theme gold */
 .astro { display: grid; justify-items: center; gap: 22px; width: 100%; }
@@ -408,12 +425,25 @@ h1 em, h2 em, .h1 em, .h2 em { font-style: normal; color: var(--accent-text); }
 .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--accent-text) 50%), linear-gradient(135deg, var(--accent-text) 50%, transparent 50%); background-position: calc(100% - 12px) 50%, calc(100% - 6px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
 .field input:focus, .field textarea:focus, .field select:focus { border-bottom-color: var(--accent); }
 .field .err { color: #a3412f; font-size: 13px; }
+.field .err { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.err-fix { background: none; border: 0; padding: 0; font: inherit; font-weight: bold; color: var(--accent-text); text-decoration: underline; cursor: pointer; }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-bottom-color: #a3412f; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 .form-foot small { color: var(--muted); font-size: 12.5px; max-width: 340px; }
 .form-foot .err { color: #a3412f; }
 .form-success { padding: 44px; background: var(--deep); color: var(--on-dark); border-top: 2px solid var(--accent); }
 .form-success .h2 { color: var(--accent-on-dark); margin: 0 0 12px; }
+/* Pop-up after sending an enquiry: centred, over a dimmed page, closes with the button, Esc or a click outside */
+.popup-backdrop { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 20px; background: rgba(4, 16, 11, 0.72); backdrop-filter: blur(4px); animation: popFade 0.25s ease both; }
+.popup { width: min(460px, 100%); background: var(--deep); color: var(--on-dark); border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-top: 3px solid var(--accent); padding: 38px 34px 32px; text-align: center; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7); animation: popIn 0.35s var(--ease) both; }
+.popup-icon { width: 68px; height: 68px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.popup.error .popup-icon { color: #e8a089; border-color: #e8a089; background: rgba(232, 160, 137, 0.12); }
+.popup .h3 { color: var(--on-dark); font-size: 26px; line-height: 1.25; margin: 0 0 12px; }
+.popup p { margin: 0 0 26px; color: var(--on-dark-soft); font-size: 15.5px; line-height: 1.7; }
+.popup .btn { min-width: 140px; }
+@keyframes popFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
 .details-card { background: var(--deep); color: var(--on-dark); padding: clamp(30px, 3.5vw, 48px); border-top: 2px solid var(--accent); }
 .details-card .eyebrow { color: var(--accent); }
 .details-card .h3 { margin: 12px 0 10px; color: var(--on-dark); }
@@ -618,7 +648,8 @@ h1 em, h2 em, .h1 em, .h2 em { font-style: normal; color: var(--accent-text); }
   .v-index { top: 10px; left: 12px; font-size: 20px; }
   .v-content { padding: 16px 16px 18px; }
   .v-content .eyebrow { display: none; }
-  .v-content .h3 { font-size: 20px; margin: 0 0 4px; }
+  .eyebrow, .presence-head .tag { font-size: 13px; letter-spacing: 2.5px; }
+  .v-content .h3 { font-size: 20px; margin: 0 0 4px; min-height: 3.45em; } /* narrow phone column: every title reserves three lines */
   .hairline { width: 44px; margin: 8px 0 10px; }
   .v-content p { font-size: 13.5px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .v-more { margin-top: 10px; font-size: 10.5px; }

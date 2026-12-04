@@ -30,6 +30,10 @@ const nextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30, // resized photos are cached for 30 days
   },
   experimental: { serverActions: { bodySizeLimit: "12mb" } },
+  // There is no separate page per business any more: old links land on the Our Businesses list.
+  async redirects() {
+    return [{ source: "/businesses/:slug", destination: "/businesses", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: security },

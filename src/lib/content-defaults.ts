@@ -19,14 +19,14 @@ const cta = {
 const hide = (...keys: string[]) => ({ sections: Object.fromEntries(keys.map((k) => [k, { hidden: true }])) });
 
 const SUMMARY =
-  "Himani Group represents a diversified business vision across trading, equipment rental and leasing, construction, real estate, engineering services, Artisanal Tiles & Bespoke Designs, Heritage Wood and Luxury Furnishings, and agricultural operations.";
+  "Himani Group International represents a diversified business vision across trading, equipment rental and leasing, construction, real estate, engineering services, Artisanal Tiles & Bespoke Designs, Heritage Wood and Luxury Furnishings, and agricultural operations.";
 
 export const contentDefaults: Record<string, any> = {
   settings: {
     brand: {
-      name: "Himani Group",
+      name: "Himani Group International",
       showName: true,
-      fullName: "Himani Group",
+      fullName: "Himani Group International",
       tagline: "Diversified Businesses. One Vision.",
       logo: "/brand/himani-logo.svg",
     },
@@ -70,7 +70,7 @@ export const contentDefaults: Record<string, any> = {
       exploreTitle: "Company",
       businessesTitle: "Our Businesses",
       contactTitle: "Contact",
-      copyright: "© {year} Himani Group. All rights reserved.",
+      copyright: "© {year} Himani Group International. All rights reserved.",
     },
     labels: {
       notFoundEyebrow: "Error 404",
@@ -85,10 +85,11 @@ export const contentDefaults: Record<string, any> = {
       errMessage: "Please write a short message.",
       errTooMany: "Too many messages. Please try again in a few minutes.",
       errFix: "Please check the highlighted fields.",
+      errSend: "Your message could not be sent. Please email us at {email}.",
       phoneLabel: "Phone",
       emailLabel: "Email",
       whatsappLabel: "WhatsApp",
-      titleSuffix: " | Himani Group",
+      titleSuffix: " | Himani Group International",
       cookieText: "We use cookies to understand how visitors use this website and to improve it. You can accept or decline analytics cookies.",
       cookieAccept: "Accept",
       cookieDecline: "Decline",
@@ -97,15 +98,15 @@ export const contentDefaults: Record<string, any> = {
     },
     seo: {
       siteUrl: "",
-      title: "Himani Group | Diversified Businesses. One Vision. | Dubai, UAE",
+      title: "Himani Group International | Diversified Businesses. One Vision. | Dubai, UAE",
       description:
-        "Himani Group, Dubai: a diversified business group in trading, equipment rental and leasing, construction, real estate, engineering services, artisanal tiles, heritage wood and agriculture.",
-      serviceTitle: "{service} in Dubai | Himani Group",
+        "Himani Group International, Dubai: a diversified business group in trading, equipment rental and leasing, construction, real estate, engineering services, artisanal tiles, heritage wood and agriculture.",
+      serviceTitle: "{service} in Dubai | Himani Group International",
       allowAI: true,
       aiSummary:
         SUMMARY +
         " With an emphasis on reliable relationships, practical solutions, and long-term value, it aims to connect opportunities and build enduring business capabilities. The group is based in Dubai, United Arab Emirates.",
-      ogImage: "/media/design/himani-complex.webp",
+      ogImage: "/media/design/himani-complex-v2.webp",
       xHandle: "",
       locale: "en_AE",
     },
@@ -131,16 +132,16 @@ export const contentDefaults: Record<string, any> = {
   home: {
     _layout: { order: ["hero", "ticker", "intro", "verticals", "strengths", "carousel", "presence", "vision", "faq", "cta"] },
     seo: S(
-      "Himani Group | Diversified Businesses. One Vision. | Dubai, UAE",
-      "Connecting industries, cultivating opportunities, and shaping a future of sustainable growth through a diversified business vision. Himani Group, Dubai."
+      "Himani Group International | Diversified Businesses. One Vision. | Dubai, UAE",
+      "Connecting industries, cultivating opportunities, and shaping a future of sustainable growth through a diversified business vision. Himani Group International, Dubai."
     ),
     hero: {
       eyebrow: "Diversified Businesses. One Vision.",
       title: "Excellence in Every Endeavour.",
       titleAccent: "Vision Beyond Boundaries.",
       text: "Connecting industries, cultivating opportunities, and shaping a future of sustainable growth through a diversified business vision.",
-      image: "/media/design/himani-complex.webp",
-      imageAlt: "Himani Group architectural building",
+      image: "/media/design/himani-complex-v2.webp",
+      imageAlt: "Himani Group International architectural building",
       primaryLabel: "Explore Our Businesses",
       primaryHref: "/businesses",
       secondaryLabel: "Discover Our Story",
@@ -165,9 +166,9 @@ export const contentDefaults: Record<string, any> = {
       linkLabel: "",
     },
     strengths: {
-      eyebrow: "Why Himani Group",
+      eyebrow: "Why Himani Group International",
       title: "One group. Many strengths. One standard.",
-      text: "Clients, suppliers and partners work with Himani Group because every business we run follows the same principles: reliable relationships, practical solutions, and long-term value.",
+      text: "Clients, suppliers and partners work with Himani Group International because every business we run follows the same principles: reliable relationships, practical solutions, and long-term value.",
       image: "/media/design/property-development.webp",
       items: [
         { icon: "layers", title: "Diversified expertise", text: "Nine business verticals, from trading and construction to heritage craft and agriculture." },
@@ -186,29 +187,29 @@ export const contentDefaults: Record<string, any> = {
       eyebrow: "Where We Work",
       title: "Rooted in Dubai.",
       titleAccent: "Connected Beyond Borders.",
-      text: "From our base in the United Arab Emirates, Himani Group connects markets, suppliers and partners across the Gulf, India and beyond.",
+      text: "From our base in the United Arab Emirates, Himani Group International connects markets, suppliers and partners across the Gulf, India and beyond.",
       linkLabel: "See Where We Work",
-      statVerticals: "Business verticals",
-      statCountries: "Countries",
-      statLocations: "Locations",
+      statVerticalsCount: "10",
+      statVerticals: "Business Verticals",
+      globeHint: "Drag to turn the globe · Tap a place to see it",
     },
     faq: {
       eyebrow: "Questions & Answers",
       title: "Frequently Asked Questions",
       items: [
-        { question: "What does Himani Group do?", answer: SUMMARY },
-        { question: "Where is Himani Group based?", answer: "Himani Group is based in Dubai, United Arab Emirates, with sourcing and trade links to India and other markets." },
+        { question: "What does Himani Group International do?", answer: SUMMARY },
+        { question: "Where is Himani Group International based?", answer: "Himani Group International is based in Dubai, United Arab Emirates, with sourcing and trade links to India and other markets." },
         {
-          question: "Does Himani Group rent or lease equipment?",
+          question: "Does Himani Group International rent or lease equipment?",
           answer: "Yes. Our Equipment Rental & Leasing vertical offers flexible rental and leasing solutions for machinery, equipment, and operational assets.",
         },
         {
-          question: "Can Himani Group create bespoke tiles and heritage woodwork?",
+          question: "Can Himani Group International create bespoke tiles and heritage woodwork?",
           answer:
             "Yes. Our Artisanal Tiles & Bespoke Designs vertical creates bespoke tiles designed around each client's taste and architectural vision, and our Heritage Wood and Luxury Furnishings vertical supplies handcrafted wooden doors, pillars, furniture and architectural wood products.",
         },
         {
-          question: "How can I partner with or supply to Himani Group?",
+          question: "How can I partner with or supply to Himani Group International?",
           answer: "We welcome conversations about commercial opportunities, suppliers, and strategic partnerships. Send a business enquiry through the Contact page and our team will reply.",
         },
       ],
@@ -218,7 +219,7 @@ export const contentDefaults: Record<string, any> = {
       title: "Growing with Purpose.",
       titleAccent: "Advancing with Vision.",
       text: "To create lasting value through diversified enterprise, responsible operations, trusted partnerships, and the pursuit of new opportunities.",
-      image: "/media/design/vision-banner.webp",
+      image: "/media/design/vision-banner-v2.webp",
       showText: false,
       linkLabel: "",
       linkHref: "/vision",
@@ -228,7 +229,7 @@ export const contentDefaults: Record<string, any> = {
 
   about: {
     _layout: hide("pillars", "approach"),
-    seo: S("About Himani Group | A Vision That Spans Industries | Dubai", SUMMARY),
+    seo: S("About Himani Group International | A Vision That Spans Industries | Dubai", SUMMARY),
     hero: {
       eyebrow: "About Us",
       title: "A Vision That Spans Industries",
@@ -272,8 +273,8 @@ export const contentDefaults: Record<string, any> = {
 
   businesses: {
     seo: S(
-      "Our Business Verticals | Himani Group Dubai",
-      "Trading, equipment rental and leasing, construction, property development, international trade, engineering services, artisanal tiles, heritage wood and agriculture: the business verticals of Himani Group, Dubai."
+      "Our Business Verticals | Himani Group International Dubai",
+      "Trading, equipment rental and leasing, construction, property development, international trade, engineering services, artisanal tiles, heritage wood and agriculture: the business verticals of Himani Group International, Dubai."
     ),
     hero: {
       eyebrow: "Explore Our Industries",
@@ -284,7 +285,7 @@ export const contentDefaults: Record<string, any> = {
       imageAlt: "",
     },
     detail: {
-      eyebrow: "Himani Group / Business Vertical",
+      eyebrow: "Himani Group International / Business Vertical",
       capabilitiesTitle: "What we do",
       enquireTitle: "Business Enquiries",
       enquireText: "We welcome conversations about commercial opportunities, suppliers, and strategic partnerships.",
@@ -292,12 +293,12 @@ export const contentDefaults: Record<string, any> = {
       nextLabel: "Next business",
       cardLinkLabel: "",
     },
-    note: { text: "Business imagery is illustrative. Woodwork photograph is adapted from the supplied Chettinad heritage brochure." },
+    note: { text: "" },
     cta,
   },
 
   presence: {
-    seo: S("Where We Work | Dubai, UAE & Beyond | Himani Group", "Himani Group is based in Dubai, United Arab Emirates, with sourcing and trade links to India and other markets."),
+    seo: S("Where We Work | Dubai, UAE & Beyond | Himani Group International", "Himani Group International is based in Dubai, United Arab Emirates, with sourcing and trade links to India and other markets."),
     hero: {
       eyebrow: "Where We Work",
       title: "Rooted in Dubai.",
@@ -332,7 +333,7 @@ export const contentDefaults: Record<string, any> = {
   vision: {
     _layout: hide("hero", "statement", "values", "horizon"),
     seo: S(
-      "Our Vision | Growing with Purpose. Advancing with Vision. | Himani Group",
+      "Our Vision | Growing with Purpose. Advancing with Vision. | Himani Group International",
       "To create lasting value through diversified enterprise, responsible operations, trusted partnerships, and the pursuit of new opportunities."
     ),
     hero: {
@@ -344,7 +345,7 @@ export const contentDefaults: Record<string, any> = {
       imageAlt: "",
     },
     banner: {
-      image: "/media/design/vision-banner.webp",
+      image: "/media/design/vision-banner-v2.webp",
       imageAlt:
         "Our Vision. Growing with Purpose. Advancing with Vision. Building sustainable value across diverse sectors, with a long-term commitment to people, progress, and a better tomorrow.",
     },
@@ -370,7 +371,7 @@ export const contentDefaults: Record<string, any> = {
       eyebrow: "Looking Ahead",
       title: "Building What Comes Next",
       text:
-        "Himani Group continues to grow with purpose: strengthening each vertical, building new partnerships, and pursuing opportunities that create lasting value.\n\nFrom Dubai to the wider region and beyond, we are building enduring business capabilities for the years ahead.",
+        "Himani Group International continues to grow with purpose: strengthening each vertical, building new partnerships, and pursuing opportunities that create lasting value.\n\nFrom Dubai to the wider region and beyond, we are building enduring business capabilities for the years ahead.",
       image: "/media/design/property-development.webp",
     },
     cta,
@@ -378,8 +379,8 @@ export const contentDefaults: Record<string, any> = {
 
   contact: {
     seo: S(
-      "Contact Himani Group | Business Enquiries | Dubai, UAE",
-      "We welcome conversations about commercial opportunities, suppliers, and strategic partnerships. Contact Himani Group in Dubai."
+      "Contact Himani Group International | Business Enquiries | Dubai, UAE",
+      "We welcome conversations about commercial opportunities, suppliers, and strategic partnerships. Contact Himani Group International in Dubai."
     ),
     hero: {
       eyebrow: "Connect With Us",
@@ -399,8 +400,10 @@ export const contentDefaults: Record<string, any> = {
       interestLabel: "Area of interest",
       generalOption: "General enquiry",
       submitLabel: "Send Enquiry",
-      successTitle: "Thank you!",
-      successText: "We have received your enquiry and will be in touch shortly.",
+      successTitle: "Thank you! Your enquiry has been sent.",
+      successText: "We have received your message. Our team will contact you shortly.",
+      errorTitle: "Message not sent",
+      popupClose: "Close",
       privacyNote: "We only use your details to reply to you.",
     },
     details: {

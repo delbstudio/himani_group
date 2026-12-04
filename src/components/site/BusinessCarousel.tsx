@@ -49,7 +49,7 @@ export default function BusinessCarousel({ items, prevLabel = "Previous", nextLa
     <div className="bc" onMouseEnter={hold(true)} onMouseLeave={hold(false)} onFocusCapture={hold(true)} onBlurCapture={hold(false)} onTouchStart={hold(true)} onTouchEnd={() => setTimeout(hold(false), 4000)}>
       <div className="bc-track" ref={track} onScroll={onScroll}>
         {items.map((v, i) => (
-          <Link href={`/businesses/${v.slug}`} className="bc-card" key={v.slug} aria-label={v.title}>
+          <Link href="/businesses" className="bc-card" key={v.slug} aria-label={v.title}>
             <div className="bc-img">
               {v.image ? <img {...v.src} alt={v.imageAlt} loading="lazy" style={{ objectPosition: v.imagePosition }} /> : null}
               <span className="v-index">{String(i + 1).padStart(2, "0")}</span>

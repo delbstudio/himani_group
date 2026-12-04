@@ -7,10 +7,10 @@ export const verticalSections: Section[] = [
     key: "main",
     label: "Name, icon & short text", icon: "crane",
     fields: [
-      { name: "title", label: "Service name", type: "text" },
-      { name: "slug", label: "Web address", type: "text", help: "The page lives at /businesses/<this>. Leave empty to make it from the name.", advanced: true },
+      { name: "title", label: "Business name", type: "text" },
+      { name: "slug", label: "Web address", type: "text", help: "Internal name (used in the enquiry form). Leave empty to make it from the name.", advanced: true },
       { name: "icon", label: "Icon", type: "icon" },
-      { name: "summary", label: "Short description", type: "textarea", rows: 3, help: "Shown on the service card and at the top of the service page." },
+      { name: "summary", label: "Short description", type: "textarea", rows: 3, help: "Shown in the business row on the Home and Our Businesses pages." },
     ],
   },
   {
@@ -23,26 +23,6 @@ export const verticalSections: Section[] = [
       { name: "imagePosition", label: "Which part of the photo to keep in view", type: "select", options: positions, advanced: true },
     ],
   },
-  {
-    key: "detail",
-    icon: "clipboard",
-    label: "Service page text",
-    fields: [
-      { name: "intro", label: "Big opening sentence", type: "textarea", rows: 2 },
-      { name: "body", label: "Main text", type: "textarea", rows: 8, help: "Leave one empty line between paragraphs." },
-      { name: "capabilities", label: "List of work (with ticks)", type: "list", itemLabel: "Line", fields: [{ name: "text", label: "Text", type: "text" }] },
-    ],
-  },
-  {
-    key: "seo",
-    advanced: true,
-    icon: "search",
-    label: "Google & link sharing",
-    fields: [
-      { name: "title", label: "Page title", type: "text", help: "Leave empty to use the vertical title." },
-      { name: "description", label: "Meta description", type: "textarea", rows: 3 },
-    ],
-  },
 ];
 
 export const locationSections: Section[] = [
@@ -50,7 +30,7 @@ export const locationSections: Section[] = [
     key: "main",
     icon: "pin",
     label: "Location",
-    description: "Easiest way to place it on the globe: find the place in Google Maps, copy the link from the browser's address bar, and paste it below. Or right-click the place in Google Maps, click the two numbers (they are copied) and paste those.",
+    description: "Easiest way to place it: find the place in Google Maps, copy the link from the browser's address bar, and paste it below. Or right-click the place in Google Maps, click the two numbers (they are copied) and paste those.",
     fields: [
       { name: "city", label: "City / name", type: "text" },
       { name: "country", label: "Country", type: "text" },

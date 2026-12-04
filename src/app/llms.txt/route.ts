@@ -35,7 +35,7 @@ export async function GET() {
   t += line("Trade licence", b.license);
   t += line("Founded", b.foundingYear);
   t += `\n## Business verticals\n`;
-  for (const v of verticals) t += `- [${v.title}](${base}/businesses/${v.slug}): ${v.summary}\n`;
+  for (const v of verticals) t += `- ${v.title}: ${v.summary}\n`;
   t += `\n## Main pages\n`;
   t += `- [Home](${base}/)\n- [About us](${base}/about)\n- [Our businesses](${base}/businesses)\n`;
   if (!presence.seo?.noindex) t += `- [Where we work](${base}/global-presence)\n`;
