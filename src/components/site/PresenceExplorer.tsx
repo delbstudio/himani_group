@@ -1,23 +1,19 @@
-"use client";
-
-import { useState } from "react";
-import Astrolabe, { type AstroLocation } from "./Astrolabe";
+import GoldenGlobe, { type GlobePlace } from "./GoldenGlobe";
 
 type Stat = { value: string; label: string };
 
-/** The astrolabe dial with counters on both sides and a row of place chips that turn the dial. */
+/** "Where we work" page: the interactive golden globe (with its place buttons) between the counters. */
 export default function PresenceExplorer({
   locations,
   stats,
   hint,
   labels,
 }: {
-  locations: AstroLocation[];
+  locations: GlobePlace[];
   stats: Stat[];
   hint?: string;
   labels?: { hq?: string; office?: string; market?: string };
 }) {
-  const [focus, setFocus] = useState<string | null>(null);
   const left = stats.slice(0, Math.ceil(stats.length / 2));
   const right = stats.slice(Math.ceil(stats.length / 2));
   return (
@@ -31,8 +27,8 @@ export default function PresenceExplorer({
             </div>
           ))}
         </div>
-        <div className="explorer-globe">
-          <Astrolabe locations={locations} labels={labels} focusId={focus} onSelect={setFocus} />
+        <div className="explorer-globe" data-edit="hero.hint">
+          <GoldenGlobe places={locations} labels={{ ...labels, hint }} />
         </div>
         <div className="explorer-stats right">
           {right.map((s) => (
@@ -43,19 +39,6 @@ export default function PresenceExplorer({
           ))}
         </div>
       </div>
-      <div className="chips" role="list">
-        {locations.map((l) => (
-          <button suppressHydrationWarning key={l.id} role="listitem" className={`chip ${l.kind} ${focus === l.id ? "on" : ""}`} onClick={() => setFocus(l.id)} aria-pressed={focus === l.id}>
-            <i />
-            {l.city}
-          </button>
-        ))}
-      </div>
-      {hint ? (
-        <p className="explorer-hint" data-edit="hero.hint">
-          {hint}
-        </p>
-      ) : null}
     </div>
   );
 }

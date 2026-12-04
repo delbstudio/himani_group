@@ -308,57 +308,6 @@ h1 em, h2 em, .h1 em, .h2 em { font-style: normal; color: var(--accent-text); }
 .gglobe-hint { margin: 0; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--on-dark-soft); }
 @media (max-width: 640px) { .gglobe { max-width: 340px; } }
 .home-presence .h2 { color: var(--on-dark); }
-/* Astrolabe dial ("Where we work"): brass-style rings in the theme gold */
-.astro { display: grid; justify-items: center; gap: 22px; width: 100%; }
-.astro-dial { width: 100%; max-width: 560px; aspect-ratio: 1; }
-.astro-dial svg { width: 100%; height: 100%; display: block; overflow: visible; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.astro-dial svg:active { cursor: grabbing; }
-.astro-dial svg, .astro-dial svg:focus, .astro-dial svg:focus-visible { outline: none; }
-.a-focus { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
-.astro-dial svg:focus-visible .a-focus { opacity: 1; }
-.a-line { fill: none; stroke: color-mix(in srgb, var(--accent) 55%, transparent); stroke-width: 1; }
-.a-band { fill: none; stroke: color-mix(in srgb, var(--accent) 10%, transparent); stroke-width: 20; }
-.a-dot { fill: var(--accent); opacity: 0.75; }
-.a-tick { stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-width: 1; }
-.a-tick.big { stroke: var(--accent); stroke-width: 1.6; }
-.a-track { fill: none; stroke: color-mix(in srgb, var(--accent) 30%, transparent); stroke-width: 1; stroke-dasharray: 2 7; }
-.a-arch { fill: none; stroke: color-mix(in srgb, var(--accent) 18%, transparent); stroke-width: 1; }
-.a-rosette { fill: none; stroke: color-mix(in srgb, var(--accent) 22%, transparent); stroke-width: 1; }
-.a-cardinal { fill: var(--accent); font: bold 13px var(--f-body); letter-spacing: 2px; pointer-events: none; }
-.a-spoke { stroke: color-mix(in srgb, var(--accent) 28%, transparent); stroke-width: 1; transition: stroke 0.3s; }
-.a-spoke.on { stroke: var(--accent); stroke-width: 1.5; }
-.a-place { cursor: pointer; }
-.a-hit { fill: transparent; }
-.a-mark { fill: var(--accent); stroke: var(--deep); stroke-width: 3; transition: r 0.3s; }
-.a-place.market .a-mark { fill: var(--deep); stroke: var(--accent); stroke-width: 2; }
-.a-halo { fill: none; stroke: var(--accent); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: aHalo 2.4s ease-out infinite; }
-@keyframes aHalo { from { transform: scale(0.7); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
-.a-name { fill: var(--on-dark-soft); font: 15px var(--f-head); letter-spacing: 0.5px; transition: fill 0.3s; }
-.a-place.on .a-name { fill: var(--accent-on-dark); font-size: 17px; }
-.a-place:hover .a-name { fill: var(--accent-on-dark); }
-.a-hq { cursor: pointer; }
-.a-star { fill: color-mix(in srgb, var(--deep) 70%, var(--accent)); stroke: var(--accent); stroke-width: 1.4; }
-.a-core { fill: var(--accent); }
-.a-hq-name { fill: var(--accent-on-dark); font: 15px var(--f-head); letter-spacing: 3px; text-transform: uppercase; }
-.a-pointer { fill: var(--accent); }
-.a-pointer-line { stroke: var(--accent); stroke-width: 1.4; }
-.astro-card { text-align: center; max-width: 440px; min-height: 150px; }
-.astro-card small { display: block; font-size: 10.5px; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
-.astro-card strong { display: block; font: calc(30px * var(--h-size)) var(--f-head); font-weight: var(--h-weight); color: var(--on-dark); margin: 6px 0 2px; }
-.astro-country { display: block; font-size: 13px; letter-spacing: 1px; color: var(--on-dark-soft); }
-.astro-card p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--on-dark-soft); }
-.astro-meta { display: block; margin-top: 10px; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent-on-dark); }
-.astro-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; font-size: 12px; letter-spacing: 2px; color: var(--on-dark-soft); }
-.astro-nav button { width: 44px; height: 44px; display: grid; place-items: center; background: transparent; border: 1px solid var(--line); color: var(--accent-on-dark); cursor: pointer; transition: background 0.2s, color 0.2s; }
-.astro-nav button:hover { background: var(--accent); color: var(--on-accent); }
-@media (max-width: 640px) {
-  .a-name { font-size: 25px; }
-  .a-place.on .a-name { font-size: 27px; }
-  .a-cardinal { font-size: 21px; }
-  .a-hq-name { font-size: 23px; }
-  .astro-card strong { font-size: 26px; }
-}
-@media (prefers-reduced-motion: reduce) { .a-halo { animation: none; opacity: 0.6; } }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; border-top: 1px solid var(--line); }
 .stats div { padding: 22px 0 0; }
 .stats b { display: block; font: 52px var(--f-head); color: var(--accent-on-dark); line-height: 1; }
