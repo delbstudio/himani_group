@@ -154,7 +154,7 @@ export const contentDefaults: Record<string, any> = {
       text:
         SUMMARY +
         "\n\nWith an emphasis on reliable relationships, practical solutions, and long-term value, we aim to connect opportunities and build enduring business capabilities.",
-      image: "/media/design/who-we-are-dubai.webp",
+      image: "/media/design/who-we-are-dubai-v2.webp",
       imageAlt: "Dubai skyline",
       linkLabel: "",
       linkHref: "/about",
@@ -169,7 +169,7 @@ export const contentDefaults: Record<string, any> = {
       eyebrow: "Why Himani Group International",
       title: "One group. Many strengths. One standard.",
       text: "Clients, suppliers and partners work with Himani Group International because every business we run follows the same principles: reliable relationships, practical solutions, and long-term value.",
-      image: "/media/design/property-development.webp",
+      image: "/media/design/property-development-v2.webp",
       items: [
         { icon: "layers", title: "Diversified expertise", text: "Nine business verticals, from trading and construction to heritage craft and agriculture." },
         { icon: "handshake", title: "Trusted partnerships", text: "Long-term relationships with clients, suppliers and strategic partners." },
@@ -244,7 +244,7 @@ export const contentDefaults: Record<string, any> = {
       text:
         SUMMARY +
         "\n\nWith an emphasis on reliable relationships, practical solutions, and long-term value, we aim to connect opportunities and build enduring business capabilities.",
-      image: "/media/design/who-we-are-dubai.webp",
+      image: "/media/design/who-we-are-dubai-v2.webp",
       imageAlt: "Dubai skyline",
       quote: "",
     },
@@ -260,7 +260,7 @@ export const contentDefaults: Record<string, any> = {
     approach: {
       eyebrow: "How We Work",
       title: "From First Conversation to Lasting Partnership",
-      image: "/media/design/engineering-services.webp",
+      image: "/media/design/engineering-services-v2.webp",
       steps: [
         { icon: "users", title: "Listen", text: "We start by understanding the opportunity and what our clients and partners need." },
         { icon: "clipboard", title: "Plan", text: "We agree a clear, practical way forward: scope, responsibilities and timelines." },
@@ -372,7 +372,7 @@ export const contentDefaults: Record<string, any> = {
       title: "Building What Comes Next",
       text:
         "Himani Group International continues to grow with purpose: strengthening each vertical, building new partnerships, and pursuing opportunities that create lasting value.\n\nFrom Dubai to the wider region and beyond, we are building enduring business capabilities for the years ahead.",
-      image: "/media/design/property-development.webp",
+      image: "/media/design/property-development-v2.webp",
     },
     cta,
   },

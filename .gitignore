@@ -15,3 +15,6 @@ backups/
 npm-debug.log*
 .DS_Store
 .claude/settings.local.json
+
+# Working folder of photos for external upscaling (large, never pushed)
+images-to-upscale/
